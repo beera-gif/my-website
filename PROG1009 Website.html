@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caribbean Educational Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background-color: #FFFFFF; }
+
+/* NAVBAR */
+nav {
+    background-color: #0A1F44;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    height: 3px;
+    width: 0;
+    left: 50%;
+    bottom: -5px;
+    background: #FFD700;
+    transition: 0.3s;
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after {
+    width: 100%;
+    left: 0;
+}
+
+nav ul li a:hover { 
+    color: #FFD700; 
+    transform: scale(1.1);
+}
+
+/* AUTH */
+.auth-buttons a {
+    margin-left: 15px;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login {
+    border: 2px solid white;
+    color: white;
+}
+
+.login:hover {
+    background: white;
+    color: #0A1F44;
+}
+
+.signup {
+    background: #FFD700;
+    color: #0A1F44;
+}
+
+.signup:hover {
+    background: white;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* VIDEO */
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    animation: zoomVideo 20s ease-in-out infinite;
+}
+
+/* OVERLAY */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10,31,68,0.6);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1.5s forwards 0.5s;
+}
+
+/* TEXT SPACING */
+.tagline {
+    font-size: 20px;
+    margin-bottom: 40px;
+    margin-top: -60px;
+    font-style: italic;
+    opacity: 0.85;
+    letter-spacing: 1px;
+}
+
+.welcome {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 64px;
+    font-weight: 900;
+    margin-bottom: 35px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(0,150,255,0.5);
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px rgba(0,150,255,0.3), 0 0 10px rgba(0,150,255,0.4);
+    }
+    to {
+        text-shadow: 0 0 20px rgba(0,150,255,0.9), 0 0 40px rgba(0,150,255,0.8), 0 0 60px rgba(0,150,255,0.7);
+    }
+}
+
+.quote {
+    font-size: 20px;
+    margin-top: 20px;
+    margin-bottom: 50px;
+    opacity: 0.95;
+}
+
+/* BUTTON */
+.cta-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #FFD700;
+    color: #0A1F44;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.cta-btn:hover {
+    background: white;
+    transform: scale(1.1) rotate(-1deg);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ABOUT US SECTION */
+.about-us, .follow-us {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+
+.about-us {
+    background-color: #F2F8FF;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.about-us h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 36px;
+    color: #0A1F44;
+    margin-bottom: 30px;
+}
+
+.about-us p {
+    font-size: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.8;
+    color: #0A1F44;
+}
+
+/* FOLLOW */
+.follow-us {
+    background-color: #0A1F44;
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.follow-us h2 {
+    margin-bottom: 30px;
+}
+
+.social-links a {
+    margin: 0 15px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+}
+
+.social-links a:hover { 
+    color: #FFD700; 
+    transform: scale(1.2);
+}
+
+.follow-us p {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+/* FOOTER */
+footer {
+    background-color: #E5F0FF;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomVideo {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.05); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    nav { padding: 10px 20px; }
+    nav ul { gap: 20px; flex-wrap: wrap; justify-content: center; }
+    .hero-content { max-width: 90%; }
+    .title { font-size: 48px; }
+    .tagline { font-size: 18px; margin-top: -40px; }
+    .welcome { font-size: 24px; }
+    .quote { font-size: 18px; margin-bottom: 40px; }
+    .about-us h2 { font-size: 28px; }
+    .about-us p { font-size: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+<li><a href="PROG1009 Website.html" class="active">Home</a></li>
+<li><a href="resources.html">Resources</a></li>
+<li><a href="saved.html">Saved</a></li>
+<li><a href="upload.html">Upload</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+<div class="auth-buttons">
+<a href="forms/login.html" class="login">Login</a>
+<a href="forms/signup.html" class="signup">Sign Up</a>
+</div>
+</nav>
+
+<section class="hero">
+<video autoplay muted loop playsinline class="hero-video">
+    <source src="students.mp4" type="video/mp4">
+</video>
+
+<div class="hero-content">
+<div class="tagline"><em>Learn Smarter. Achieve More.</em></div>
+<div class="title">Caribbean Educational Hub</div>
+<div class="quote">Your all-in-one platform for notes, past papers and resources.</div>
+<a href="resources.html" class="cta-btn">Explore Resources</a>
+</div>
+</section>
+
+<section class="about-us">
+<h2>Welcome to Caribbean Educational Hub</h2>
+<p>
+Caribbean Educational Hub is your one-stop platform for CSEC and CAPE students. 
+Access notes, past papers, and interactive resources to help you learn smarter and achieve more. 
+Our mission is to provide reliable and up-to-date educational resources to support students across the Caribbean. 
+Join our community and start exploring today!
+</p>
+</section>
+
+<section class="follow-us">
+<h2>Follow Us</h2>
+<div class="social-links">
+<a href="#">Facebook</a>
+<a href="#">Instagram</a>
+<a href="#">TikTok</a>
+</div>
+<p>Email: caribbeanedu@gmail.com</p>
+</section>
+
+<footer>
+&copy; 2026 Caribbean Educational Hub
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const scrollElements = document.querySelectorAll('.about-us, .follow-us');
+
+    const elementInView = (el, offset = 0) => {
+        const elementTop = el.getBoundingClientRect().top;
+        return elementTop <= (window.innerHeight - offset);
+    };
+
+    const displayScrollElement = (el) => {
+        el.style.opacity = 1;
+        el.style.transform = 'translateY(0)';
+    };
+
+    const handleScrollAnimation = () => {
+        scrollElements.forEach(el => {
+            if (elementInView(el, 100)) {
+                displayScrollElement(el);
+            }
+        });
+    };
+
+    window.addEventListener('scroll', handleScrollAnimation);
+});
+</script>
+
+</body>
+</html>
